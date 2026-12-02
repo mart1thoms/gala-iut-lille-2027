@@ -12,7 +12,7 @@
   --texte: #eef0f9;
   --texte-doux: rgba(238, 240, 249, 0.72);
   --texte-faible: rgba(238, 240, 249, 0.5);
-  --carte: rgba(13, 24, 64, 0.55);
+  --carte: rgba(13, 24, 64, 0.78);
   --bord: rgba(217, 178, 95, 0.28);
   --bord-fort: rgba(217, 178, 95, 0.6);
   --or-degrade: linear-gradient(135deg, #bf953f, #fcf6ba 35%, #d9b25f 60%, #f1d590 80%, #aa771c);
@@ -46,9 +46,8 @@ p { margin: 0; }
   position: absolute; inset: -6%;
   background: url('../img/fond-flou.jpg') center 35% / cover no-repeat;
   opacity: calc(var(--p, 0) * 0.8);
-  filter: blur(calc((1 - var(--p, 0)) * 14px)) saturate(calc(0.5 + var(--p, 0) * 0.7));
   transform: scale(calc(1.18 - var(--p, 0) * 0.12)) rotate(calc((1 - var(--p, 0)) * -3deg));
-  will-change: opacity, filter, transform;
+  will-change: opacity, transform;
 }
 #ambiance { position: absolute; inset: 0; width: 100%; height: 100%; opacity: calc(1 - var(--p, 0) * 0.7); }
 .bg-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 10, 31, 0.35), rgba(5, 10, 31, 0.6)); }
@@ -62,9 +61,9 @@ p { margin: 0; }
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
   padding: 12px clamp(16px, 4vw, 40px);
-  transition: background 0.3s, box-shadow 0.3s, backdrop-filter 0.3s;
+  transition: background 0.3s, box-shadow 0.3s;
 }
-.nav.scrolled { background: rgba(5, 10, 31, 0.82); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--bord); }
+.nav.scrolled { background: rgba(5, 10, 31, 0.94); box-shadow: 0 1px 0 var(--bord); }
 .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--or-clair); }
 .nav-brand span { font-family: var(--serif-titre); letter-spacing: 3px; font-size: 15px; }
 .nav ul { list-style: none; display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; }
@@ -91,7 +90,7 @@ p { margin: 0; }
 .hero-theme span { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 0.42em; vertical-align: 0.35em; margin-right: 0.15em; }
 
 .countdown { display: grid; grid-template-columns: repeat(4, minmax(64px, 1fr)); gap: 10px; margin-top: 6px; }
-.countdown div { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 10px 8px; backdrop-filter: blur(6px); }
+.countdown div { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 10px 8px; }
 .countdown strong { display: block; font-family: var(--serif-titre); font-size: clamp(24px, 4vw, 34px); color: var(--or-clair); font-variant-numeric: tabular-nums; line-height: 1.2; }
 .countdown span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--texte-faible); }
 .countdown.done { grid-template-columns: 1fr; font-family: var(--script); font-size: 34px; color: var(--or-clair); }
@@ -123,7 +122,7 @@ h2 { font-family: var(--script); font-weight: 700; font-size: clamp(48px, 7vw, 7
 
 .grid { display: grid; gap: 18px; }
 .info-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-.card, .feature, .ticket { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); backdrop-filter: blur(8px); }
+.card, .feature, .ticket { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); }
 .card { padding: 26px 22px; text-align: center; transition: border-color 0.3s, transform 0.3s; }
 .card:hover { border-color: var(--bord-fort); transform: translateY(-4px); }
 .card-icon { width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%; border: 1px solid var(--bord-fort); display: grid; place-items: center; }
@@ -141,7 +140,7 @@ h2 { font-family: var(--script); font-weight: 700; font-size: clamp(48px, 7vw, 7
 .feature p { color: var(--texte-doux); font-size: 15px; }
 
 /* Navettes */
-.shuttles { margin-top: 40px; background: var(--carte); border: 1px solid var(--bord-fort); border-radius: var(--rayon); padding: 28px; backdrop-filter: blur(8px); }
+.shuttles { margin-top: 40px; background: var(--carte); border: 1px solid var(--bord-fort); border-radius: var(--rayon); padding: 28px; }
 .shuttles h3 { font-family: var(--serif-titre); letter-spacing: 2px; text-transform: uppercase; font-size: 20px; color: var(--or-pale); }
 .shuttles-sub { color: var(--texte-doux); margin: 6px 0 20px; font-size: 15px; }
 .shuttle-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -153,7 +152,7 @@ h2 { font-family: var(--script); font-weight: 700; font-size: clamp(48px, 7vw, 7
 /* Sécurité & prévention */
 .section-safety { background: linear-gradient(180deg, transparent, rgba(90, 15, 30, 0.2) 50%, transparent); }
 .safety { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
-.safety-intro { background: linear-gradient(160deg, rgba(27, 42, 107, 0.8), rgba(90, 15, 30, 0.45)); border: 1px solid var(--bord-fort); border-radius: var(--rayon); padding: 30px; backdrop-filter: blur(8px); }
+.safety-intro { background: linear-gradient(160deg, rgba(27, 42, 107, 0.8), rgba(90, 15, 30, 0.45)); border: 1px solid var(--bord-fort); border-radius: var(--rayon); padding: 30px; }
 .safety-intro h3 { font-family: var(--script); font-weight: 700; font-size: clamp(32px, 4vw, 42px); color: var(--or-clair); margin-bottom: 12px; }
 .safety-intro .stand-sub { color: var(--texte-doux); font-family: var(--serif); font-style: italic; margin-bottom: 18px; }
 .stand { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -161,7 +160,7 @@ h2 { font-family: var(--script); font-weight: 700; font-size: clamp(48px, 7vw, 7
 .stand-icon { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--bord-fort); background: rgba(217, 178, 95, 0.08); display: grid; place-items: center; }
 .stand-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--or-clair); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .safety-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.safety-list li { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 16px 20px 16px 48px; position: relative; color: var(--texte-doux); backdrop-filter: blur(8px); }
+.safety-list li { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 16px 20px 16px 48px; position: relative; color: var(--texte-doux); }
 .safety-list li::before { content: '✦'; position: absolute; left: 20px; top: 16px; color: var(--or); }
 .safety-list strong { display: block; color: var(--or-pale); font-family: var(--serif); font-size: 17px; font-weight: 400; }
 
@@ -244,7 +243,7 @@ h2 { font-family: var(--script); font-weight: 700; font-size: clamp(48px, 7vw, 7
 /* Mobile */
 @media (max-width: 860px) {
   .nav-toggle { display: block; }
-  .nav ul { position: fixed; top: 64px; left: 12px; right: 12px; flex-direction: column; align-items: stretch; gap: 2px; padding: 12px; background: rgba(5, 10, 31, 0.96); border: 1px solid var(--bord); border-radius: 16px; backdrop-filter: blur(12px); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+  .nav ul { position: fixed; top: 64px; left: 12px; right: 12px; flex-direction: column; align-items: stretch; gap: 2px; padding: 12px; background: rgba(5, 10, 31, 0.96); border: 1px solid var(--bord); border-radius: 16px; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
   .nav ul.open { opacity: 1; transform: none; pointer-events: auto; }
   .nav ul a { padding: 12px 16px; font-size: 16px; }
   .nav-toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -320,3 +319,8 @@ h2 { font-family: var(--script); font-weight: 700; font-size: clamp(48px, 7vw, 7
 .legal li::marker { color: var(--or); }
 .legal a { color: var(--or-clair); }
 .legal .legal-end { text-align: center; font-family: var(--script); font-size: clamp(30px, 6vw, 44px); color: var(--or-clair); margin-top: 32px; }
+
+/* Formulaire de billetterie (AssoConnect), chargé à l'approche de la section */
+.billetterie-form { margin: 36px auto 0; max-width: 820px; background: #fff; border-radius: var(--rayon); overflow: hidden; min-height: 120px; }
+.billetterie-form iframe { display: block; width: 100%; border: 0; }
+.billetterie-form .chargement { padding: 40px 20px; text-align: center; color: #555; font-size: 14px; }

@@ -43,7 +43,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.round((w * h) / 26000);
+    const count = Math.min(60, Math.round((w * h) / 30000));
     halos = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -65,7 +65,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
       ctx.fillStyle = g;
       ctx.fillRect(s.x - s.r, s.y - s.r, s.r * 2, s.r * 2);
     }
-    if (!reduceMotion) requestAnimationFrame(draw);
+    if (!reduceMotion) setTimeout(() => requestAnimationFrame(draw), 50);
   }
 
   resize();
@@ -165,8 +165,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 // ---------------------------------------------------------------------------
 // Carte (Leaflet, fond sombre)
-window.addEventListener('load', () => {
-  if (!window.L) return;
+function initCarte() {
+  if (!window.L || initCarte.done) return;
+  initCarte.done = true;
   const map = L.map('map', { center: LIEU.coords, zoom: 12, scrollWheelZoom: false });
   // Tuiles OpenStreetMap, assombries par un filtre CSS (.map-sombre).
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -194,4 +195,43 @@ window.addEventListener('load', () => {
   }
   const icon = L.divIcon({ className: '', html: '<div class="gala-pin"></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
   L.marker(LIEU.coords, { icon, title: LIEU.nom }).addTo(map).bindPopup(`<strong>${LIEU.nom}</strong><br>${LIEU.detail}`).openPopup();
-});
+}
+(function carteDifferee() {
+  const el = document.getElementById('map');
+  if (!el) return;
+  const start = () => (window.L ? initCarte() : window.addEventListener('load', initCarte, { once: true }));
+  if (!('IntersectionObserver' in window)) return start();
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
+  }, { rootMargin: '400px' });
+  io.observe(el);
+})();
+
+// ---------------------------------------------------------------------------
+// Billetterie AssoConnect : formulaire de choix des billets, chargé à l'approche de la section.
+// (Page « choice » plutôt que la page de présentation : pas de contacts, carte ni partage.)
+(function billetterie() {
+  const box = document.getElementById('billetterie-form');
+  if (!box) return;
+  const SRC = 'https://gala-iut-lille.assoconnect.com/collect/choice/790024-f-gala-de-l-iut-2027?iframe=1';
+  const ORIGINS = ['https://gala-iut-lille.assoconnect.com', 'https://pay.assoconnect.com'];
+  function load() {
+    const iframe = document.createElement('iframe');
+    iframe.src = SRC;
+    iframe.title = "Billetterie du Gala de l'IUT 2027";
+    iframe.height = '900';
+    iframe.setAttribute('allow', 'payment');
+    window.addEventListener('message', (event) => {
+      if (ORIGINS.includes(event.origin) && event.data && event.data.action === 'iframe.height') {
+        iframe.height = event.data.height;
+      }
+    });
+    iframe.addEventListener('load', () => { const p = box.querySelector('.chargement'); if (p) p.remove(); }, { once: true });
+    box.appendChild(iframe);
+  }
+  if (!('IntersectionObserver' in window)) return load();
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+  }, { rootMargin: '800px' });
+  io.observe(box);
+})();
