@@ -312,3 +312,11 @@ h2 { font-family: var(--script); font-weight: 700; font-size: clamp(48px, 7vw, 7
   filter: blur(0.16em); user-select: none; -webkit-user-select: none; pointer-events: none;
 }
 .theme-cache--inline { filter: blur(0.3em); }
+
+/* Charte du participant */
+.legal .legal-lead { text-align: center; font-family: var(--serif); font-style: italic; color: var(--bleu-clair); margin: -24px 0 32px; }
+.legal ul { margin: 10px 0 0; padding-left: 20px; color: var(--texte-doux); }
+.legal li { margin-top: 8px; }
+.legal li::marker { color: var(--or); }
+.legal a { color: var(--or-clair); }
+.legal .legal-end { text-align: center; font-family: var(--script); font-size: clamp(30px, 6vw, 44px); color: var(--or-clair); margin-top: 32px; }
