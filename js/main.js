@@ -1,4 +1,4 @@
-// Gala de l'IUT 2027
+// Gala de l'IUT 2027 · Nuit étoilée
 'use strict';
 
 // Début de la soirée, heure de Paris.
@@ -8,7 +8,7 @@ const LIEU = { coords: [50.6416, 3.1049], nom: 'Salle des fêtes du Fort', detai
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------------------------------------------------------------------------
-// Fond qui se révèle au fil du défilement (--p de 0 à 1).
+// Fond : « La Nuit étoilée » de Van Gogh se révèle au fil du défilement (--p de 0 à 1).
 (function scrollPainting() {
   const root = document.documentElement;
   let pending = false;
@@ -26,11 +26,12 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 })();
 
 // ---------------------------------------------------------------------------
-// Ambiance : halos lumineux flous (le flou est dessiné, pas appliqué en CSS).
-(function ambiance() {
-  const canvas = document.getElementById('ambiance');
+// Ciel étoilé : étoiles qui scintillent, quelques étoiles filantes.
+(function sky() {
+  const canvas = document.getElementById('sky');
   const ctx = canvas.getContext('2d');
-  let halos = [];
+  let stars = [];
+  let shooting = null;
   let w = 0;
   let h = 0;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -41,29 +42,51 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(60, Math.round((w * h) / 30000));
-    halos = Array.from({ length: count }, () => ({
+    const count = Math.min(380, Math.round((w * h) / 4800));
+    stars = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 10 + Math.random() * 22,
-      gold: Math.random() < 0.3,
+      r: Math.random() * 1.3 + 0.2,
+      gold: Math.random() < 0.18,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.3 + Math.random() * 0.6,
+      speed: 0.6 + Math.random() * 1.6,
     }));
   }
 
+  let last = 0;
   function draw(t) {
+    if (!reduceMotion && t - last < 33) { requestAnimationFrame(draw); return; } // ~30 images/s
+    last = t;
     ctx.clearRect(0, 0, w, h);
-    for (const s of halos) {
-      const a = reduceMotion ? 0.12 : 0.05 + 0.1 * Math.abs(Math.sin(s.phase + (t / 1000) * s.speed));
-      const c = s.gold ? '241, 213, 144' : '185, 193, 230';
-      const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
-      g.addColorStop(0, `rgba(${c}, ${a})`);
-      g.addColorStop(1, `rgba(${c}, 0)`);
-      ctx.fillStyle = g;
-      ctx.fillRect(s.x - s.r, s.y - s.r, s.r * 2, s.r * 2);
+    for (const s of stars) {
+      const a = reduceMotion ? 0.8 : 0.45 + 0.55 * Math.abs(Math.sin(s.phase + (t / 1000) * s.speed));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.gold ? `rgba(241, 213, 144, ${a})` : `rgba(238, 240, 249, ${a * 0.85})`;
+      ctx.fill();
     }
-    if (!reduceMotion) setTimeout(() => requestAnimationFrame(draw), 50);
+    if (!reduceMotion) {
+      if (!shooting && Math.random() < 0.004) {
+        shooting = { x: Math.random() * w * 0.7, y: Math.random() * h * 0.35, vx: 7 + Math.random() * 4, vy: 2.5 + Math.random() * 2, life: 0 };
+      }
+      if (shooting) {
+        const s = shooting;
+        const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12);
+        grad.addColorStop(0, 'rgba(255, 246, 214, 0.95)');
+        grad.addColorStop(1, 'rgba(255, 246, 214, 0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.vx * 12, s.y - s.vy * 12);
+        ctx.stroke();
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life++;
+        if (s.life > 70 || s.x > w + 100 || s.y > h + 100) shooting = null;
+      }
+      requestAnimationFrame(draw);
+    }
   }
 
   resize();
@@ -88,7 +111,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     const diff = GALA_DEBUT.getTime() - Date.now();
     if (diff <= 0) {
       el.classList.add('done');
-      el.textContent = Date.now() < GALA_DEBUT.getTime() + 7 * 3600 * 1000 ? 'C’est ce soir !' : 'Merci pour cette soirée ✦';
+      el.textContent = Date.now() < GALA_DEBUT.getTime() + 7 * 3600 * 1000 ? 'C’est ce soir !' : 'Merci pour cette nuit étoilée ✦';
       return;
     }
     const s = Math.floor(diff / 1000);
