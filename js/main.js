@@ -228,30 +228,49 @@ function initCarte() {
   let iframe = null;
   let dernierFocus = null;
 
+  // Le formulaire est affiché réduit (--resa-k) ; sur la 1re étape on masque son titre et son bouton « Retour ».
+  const ROGNAGE = 104;
+  let cadre = null;
+  let hauteur = 760;
+  let rognage = ROGNAGE;
+  const echelle = () => parseFloat(getComputedStyle(modal).getPropertyValue('--resa-k')) || 1;
+  function ajuster() {
+    if (!iframe) return;
+    const k = echelle();
+    iframe.style.width = (100 / k) + '%';
+    iframe.style.height = hauteur + 'px';
+    iframe.style.top = (-rognage * k) + 'px';
+    cadre.style.height = Math.max(240, (hauteur - rognage) * k) + 'px';
+  }
   function charger() {
     if (iframe) return;
+    cadre = document.createElement('div');
+    cadre.className = 'resa-cadre';
     iframe = document.createElement('iframe');
     iframe.src = SRC;
     iframe.title = "Billetterie du Gala de l'IUT 2027";
-    iframe.height = '760';
     iframe.setAttribute('allow', 'payment');
-    iframe.classList.add('rogne');
     let chargements = 0;
     iframe.addEventListener('load', () => {
       chargements += 1;
       const p = corps.querySelector('.resa-chargement');
       if (p) p.remove();
       // Étapes suivantes (coordonnées, paiement) : affichage complet
-      if (chargements > 1) iframe.classList.remove('rogne');
+      if (chargements > 1) rognage = 0;
+      ajuster();
       corps.scrollTop = 0;
     });
-    corps.appendChild(iframe);
+    cadre.appendChild(iframe);
+    corps.appendChild(cadre);
+    ajuster();
   }
   window.addEventListener('message', (event) => {
     if (iframe && ORIGINS.includes(event.origin) && event.data && event.data.action === 'iframe.height') {
-      iframe.height = event.data.height;
+      hauteur = Number(event.data.height) || hauteur;
+      ajuster();
     }
   });
+  window.addEventListener('resize', ajuster);
 
   function ouvrir(e) {
     if (e) e.preventDefault();

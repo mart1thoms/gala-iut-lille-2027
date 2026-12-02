@@ -320,7 +320,7 @@ h2 { font-family: var(--script); font-weight: 700; font-size: clamp(48px, 7vw, 7
 .resa-fond { position: absolute; inset: 0; background: rgba(3, 6, 20, 0.82); animation: resa-fade 0.25s ease; }
 .resa-panneau {
   position: relative; width: min(760px, 100%); max-height: calc(100dvh - 32px); display: flex; flex-direction: column;
-  --resa-fond: #0d1538; background: linear-gradient(180deg, rgba(5, 10, 31, 0.55), rgba(5, 10, 31, 0.72)), url('../img/nuit-etoilee.jpg') center 30% / cover, var(--resa-fond); border: 1px solid var(--bord-fort); border-radius: var(--rayon);
+  --resa-fond: #0d1538; background: linear-gradient(180deg, rgba(5, 10, 31, 0.8), rgba(5, 10, 31, 0.88)), url('../img/nuit-etoilee.jpg') center 30% / cover, var(--resa-fond); border: 1px solid var(--bord-fort); border-radius: var(--rayon);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(217, 178, 95, 0.12); overflow: hidden; animation: resa-in 0.3s ease;
 }
 .resa-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; background: rgba(5, 10, 31, 0.78); border-bottom: 1px solid var(--bord-fort); }
@@ -334,10 +334,15 @@ h2 { font-family: var(--script); font-weight: 700; font-size: clamp(48px, 7vw, 7
 .resa-corps::-webkit-scrollbar-track { background: transparent; }
 /* Le formulaire AssoConnect est blanc et orange : filtres calculés pour obtenir fond sombre, texte clair et accents dorés.
    (Les filtres SVG personnalisés sont refusés par les navigateurs sur un cadre d'un autre site.) */
-.resa-corps iframe { display: block; width: 100%; border: 0; filter: invert(0.999) sepia(0.333) saturate(2.637) hue-rotate(186.3deg) brightness(1.939) contrast(0.838); mix-blend-mode: screen; }
+
 .resa-chargement { padding: 56px 20px; text-align: center; color: var(--texte-doux); font-family: var(--sans); }
 /* 1re étape : on masque le titre et le bouton « Retour » d'AssoConnect (déjà dans l'en-tête de la fenêtre) */
-.resa-corps iframe.rogne { margin-top: -104px; }
+.resa { --resa-k: 0.9; }
+.resa-cadre { position: relative; overflow: hidden; }
+.resa-cadre iframe {
+  position: absolute; left: 0; top: 0; border: 0; transform: scale(var(--resa-k)); transform-origin: 0 0;
+  filter: invert(1) sepia(0.416) saturate(3.272) hue-rotate(186.8deg) brightness(1.963) contrast(0.798); mix-blend-mode: screen;
+}
 .resa-note { padding: 12px 20px; background: rgba(5, 10, 31, 0.78); font-family: var(--sans); border-top: 1px solid var(--bord); font-size: 12.5px; color: var(--texte-doux); text-align: center; }
 .resa-note a { color: var(--or-clair); }
 body.resa-ouverte { overflow: hidden; }
@@ -356,7 +361,12 @@ body.resa-ouverte { overflow: hidden; }
 .promo-2x span { color: var(--texte-doux); font-size: 14.5px; font-family: var(--sans); }
 .promo-2x .btn { flex-shrink: 0; }
 @media (max-width: 640px) { .promo-2x { flex-direction: column; text-align: center; } .promo-2x p { text-align: center; } .promo-2x .btn { width: 100%; } }
-.hero-promo { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); margin-top: 4px; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--bord-fort); background: rgba(5, 10, 31, 0.55); color: var(--or-pale); font-size: 14px; letter-spacing: 0.3px; }
+.hero-promo {
+  display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-top: 2px; padding: 5px 14px 5px 5px;
+  border-radius: 999px; border: 1px solid var(--bord); background: rgba(5, 10, 31, 0.6); font-family: var(--sans);
+  font-size: 13px; color: var(--or-pale); text-align: left;
+}
+.hero-promo-txt { line-height: 1.35; }
 .hero-promo strong { color: var(--or-clair); }
 .resa-promo { padding: 10px 20px; font-family: var(--sans); background: linear-gradient(90deg, rgba(5, 10, 31, 0.7), rgba(60, 48, 20, 0.75), rgba(5, 10, 31, 0.7)); border-bottom: 1px solid var(--bord); color: var(--or-pale); font-size: 13.5px; text-align: center; }
 .resa-promo strong { color: var(--or-clair); }
@@ -370,3 +380,15 @@ body.resa-ouverte { overflow: hidden; }
 .promo-2x p .badge-nouveau { align-self: flex-start; font-size: 11px; }
 @media (max-width: 640px) { .promo-2x p .badge-nouveau { align-self: center; } }
 .faq summary .badge-nouveau { margin-left: 8px; }
+
+@media (max-width: 640px) {
+  .resa { --resa-k: 0.84; padding: 10px; }
+  .resa-tete { padding: 14px 16px; }
+  .resa-tete h2 { font-size: 15px; letter-spacing: 2.5px; }
+  .resa-sous-titre { font-size: 11.5px; }
+  .resa-fermer { width: 36px; height: 36px; font-size: 22px; }
+  .resa-promo { font-size: 12px; padding: 8px 14px; }
+  .resa-note { font-size: 11.5px; padding: 10px 14px; }
+  .hero-promo { font-size: 12px; gap: 8px; }
+  .badge-nouveau { font-size: 9.5px; padding: 3px 8px; }
+}
