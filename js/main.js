@@ -1,8 +1,6 @@
 // Gala de l'IUT 2027
 'use strict';
 
-// Lien de la billetterie : à renseigner dès son ouverture (laisser vide = « Ouverture prochaine »).
-const BILLETTERIE_URL = '';
 // Début de la soirée, heure de Paris.
 const GALA_DEBUT = new Date('2027-02-12T20:00:00+01:00');
 const LIEU = { coords: [50.6416, 3.1049], nom: 'Salle des fêtes du Fort', detail: 'Métro 2 · arrêt Fort de Mons' };
@@ -104,19 +102,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 })();
 
 // ---------------------------------------------------------------------------
-// Billetterie
-(function ticketing() {
-  const btn = document.getElementById('ticketing');
-  if (!BILLETTERIE_URL) {
-    btn.addEventListener('click', (e) => e.preventDefault());
-    return;
-  }
-  btn.href = BILLETTERIE_URL;
-  btn.target = '_blank';
-  btn.rel = 'noopener';
-  btn.textContent = 'Accéder à la billetterie →';
-  btn.removeAttribute('aria-disabled');
-})();
+// Billetterie : voir « Billetterie AssoConnect » en bas du fichier.
 
 // ---------------------------------------------------------------------------
 // Navigation : fond au défilement, menu mobile
@@ -208,30 +194,54 @@ function initCarte() {
 })();
 
 // ---------------------------------------------------------------------------
-// Billetterie AssoConnect : formulaire de choix des billets, chargé à l'approche de la section.
+// Billetterie AssoConnect : formulaire de choix des billets, dans une fenêtre superposée.
 // (Page « choice » plutôt que la page de présentation : pas de contacts, carte ni partage.)
 (function billetterie() {
-  const box = document.getElementById('billetterie-form');
-  if (!box) return;
+  const modal = document.getElementById('resa');
+  const corps = document.getElementById('resa-corps');
+  if (!modal) return;
   const SRC = 'https://gala-iut-lille.assoconnect.com/collect/choice/790024-f-gala-de-l-iut-2027?iframe=1';
   const ORIGINS = ['https://gala-iut-lille.assoconnect.com', 'https://pay.assoconnect.com'];
-  function load() {
-    const iframe = document.createElement('iframe');
+  let iframe = null;
+  let dernierFocus = null;
+
+  function charger() {
+    if (iframe) return;
+    iframe = document.createElement('iframe');
     iframe.src = SRC;
     iframe.title = "Billetterie du Gala de l'IUT 2027";
-    iframe.height = '900';
+    iframe.height = '760';
     iframe.setAttribute('allow', 'payment');
-    window.addEventListener('message', (event) => {
-      if (ORIGINS.includes(event.origin) && event.data && event.data.action === 'iframe.height') {
-        iframe.height = event.data.height;
-      }
+    iframe.addEventListener('load', () => {
+      const p = corps.querySelector('.resa-chargement');
+      if (p) p.remove();
     });
-    iframe.addEventListener('load', () => { const p = box.querySelector('.chargement'); if (p) p.remove(); }, { once: true });
-    box.appendChild(iframe);
+    corps.appendChild(iframe);
   }
-  if (!('IntersectionObserver' in window)) return load();
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
-  }, { rootMargin: '800px' });
-  io.observe(box);
+  window.addEventListener('message', (event) => {
+    if (iframe && ORIGINS.includes(event.origin) && event.data && event.data.action === 'iframe.height') {
+      iframe.height = event.data.height;
+    }
+  });
+
+  function ouvrir(e) {
+    if (e) e.preventDefault();
+    dernierFocus = document.activeElement;
+    charger();
+    modal.hidden = false;
+    document.body.classList.add('resa-ouverte');
+    modal.querySelector('.resa-fermer').focus();
+    if (location.hash !== '#reserver') history.replaceState(null, '', '#reserver');
+  }
+  function fermer() {
+    modal.hidden = true;
+    document.body.classList.remove('resa-ouverte');
+    if (location.hash === '#reserver') history.replaceState(null, '', location.pathname + location.search);
+    if (dernierFocus) dernierFocus.focus();
+  }
+
+  document.querySelectorAll('[data-billetterie]').forEach((el) => el.addEventListener('click', ouvrir));
+  modal.querySelectorAll('[data-fermer]').forEach((el) => el.addEventListener('click', fermer));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) fermer(); });
+  if (location.hash === '#reserver') ouvrir();
 })();

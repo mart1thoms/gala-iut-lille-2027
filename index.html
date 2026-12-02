@@ -36,7 +36,7 @@
         <li><a href="#securite">Sécurité</a></li>
         <li><a href="#acces">Accès</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a class="nav-cta" href="#billetterie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg>Billetterie</a></li>
+        <li><a class="nav-cta" href="#billetterie" data-billetterie><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg>Billetterie</a></li>
       </ul>
     </nav>
   </header>
@@ -62,7 +62,7 @@
           <div><strong data-unit="secondes">–</strong><span>secondes</span></div>
         </div>
         <div class="hero-actions reveal">
-          <a class="btn btn-gold" href="#billetterie">Billetterie</a>
+          <a class="btn btn-gold" href="#billetterie" data-billetterie>Réserver mes billets</a>
           <a class="btn btn-ghost" href="gala-iut-lille-2027.ics" download>Ajouter au calendrier</a>
         </div>
       </div>
@@ -216,10 +216,9 @@
           </article>
         </div>
         <div class="tickets-cta reveal">
-          <a class="btn btn-gold btn-lg" id="ticketing" href="#billetterie" aria-disabled="true">Ouverture prochaine</a>
+          <button type="button" class="btn btn-gold btn-lg" id="ticketing" data-billetterie>Réserver mes billets</button>
           <p class="small">Une carte étudiante et/ou une pièce d'identité sera demandée à l'entrée.<br>Les billets ne sont ni échangeables ni remboursables, sauf en cas de force majeure.<br>En réservant, tu t'engages à respecter la <a href="charte/">charte du participant</a>.</p>
         </div>
-        <div class="billetterie-form" id="billetterie-form"><p class="chargement">Chargement de la billetterie…</p></div>
       </div>
     </section>
 
@@ -358,6 +357,18 @@
       <p class="small">© 2027 Gala IUT Lille</p>
     </div>
   </footer>
+
+  <div class="resa" id="resa" hidden>
+    <div class="resa-fond" data-fermer></div>
+    <div class="resa-panneau" role="dialog" aria-modal="true" aria-labelledby="resa-titre">
+      <header class="resa-tete">
+        <h2 id="resa-titre">Réserver mes billets</h2>
+        <button type="button" class="resa-fermer" data-fermer aria-label="Fermer la billetterie">&times;</button>
+      </header>
+      <div class="resa-corps" id="resa-corps"><p class="resa-chargement">Chargement de la billetterie…</p></div>
+      <p class="resa-note">Paiement sécurisé par AssoConnect · En réservant, tu acceptes la <a href="charte/">charte du participant</a>.</p>
+    </div>
+  </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
   <script src="js/carte.js" defer></script>
