@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:wght@300;400;600&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=202612021151">
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -65,6 +65,7 @@
           <a class="btn btn-gold" href="#billetterie" data-billetterie>Réserver mes billets</a>
           <a class="btn btn-ghost" href="gala-iut-lille-2027.ics" download>Ajouter au calendrier</a>
         </div>
+        <p class="hero-promo reveal" data-jusqua="2027-01-10T23:59:59+01:00">💳 Paiement en <strong>2 fois sans frais</strong> jusqu'au 10 janvier</p>
       </div>
       <a class="scroll-hint" href="#infos" aria-label="Voir les informations">
         <span></span>
@@ -179,6 +180,11 @@
           <h2>Billetterie</h2>
           <p class="lead">Les places sont limitées. Réserve dès l'ouverture pour garantir ton accès à la soirée la plus attendue de l'année.</p>
         </header>
+        <div class="promo-2x reveal" data-jusqua="2027-01-10T23:59:59+01:00">
+          <span class="promo-2x-ico" aria-hidden="true">💳</span>
+          <p><strong>Paye en 2 fois sans frais</strong><span>Jusqu'au 10 janvier 2027 inclus, directement lors de ta réservation. Ton billet t'est envoyé après la 2<sup>e</sup> échéance.</span></p>
+          <button type="button" class="btn btn-gold" data-billetterie>J'en profite</button>
+        </div>
         <div class="grid ticket-grid">
           <article class="ticket reveal">
             <h3>Étudiant sans alcool / Mineur</h3>
@@ -321,6 +327,10 @@
           </details>
 
           <h3 class="faq-cat">🎟️ Billetterie</h3>
+          <details data-jusqua="2027-01-10T23:59:59+01:00">
+            <summary>Puis-je payer en plusieurs fois&nbsp;?</summary>
+            <p>Oui&nbsp;! Jusqu'au 10 janvier 2027 inclus, tu peux régler ton billet en 2 fois sans frais, directement lors de la réservation. Ton billet t'est envoyé par mail une fois le paiement complet, c'est-à-dire après la 2<sup>e</sup> échéance.</p>
+          </details>
           <details>
             <summary>J'ai un problème lors de l'achat de mon billet</summary>
             <p>Si vous rencontrez la moindre difficulté lors de votre réservation, écrivez-nous à <a href="mailto:gala.iutlille@gmail.com">gala.iutlille@gmail.com</a>.</p>
@@ -362,16 +372,20 @@
     <div class="resa-fond" data-fermer></div>
     <div class="resa-panneau" role="dialog" aria-modal="true" aria-labelledby="resa-titre">
       <header class="resa-tete">
-        <h2 id="resa-titre">Réserver mes billets</h2>
+        <div>
+          <h2 id="resa-titre">Réserver mes billets</h2>
+          <p class="resa-sous-titre">Gala de l'IUT 2027 · 12 février · Fort de Mons</p>
+        </div>
         <button type="button" class="resa-fermer" data-fermer aria-label="Fermer la billetterie">&times;</button>
       </header>
+      <p class="resa-promo" data-jusqua="2027-01-10T23:59:59+01:00">💳 <strong>Paiement en 2 fois sans frais</strong> jusqu'au 10 janvier 2027 inclus · billet envoyé après la 2<sup>e</sup> échéance</p>
       <div class="resa-corps" id="resa-corps"><p class="resa-chargement">Chargement de la billetterie…</p></div>
       <p class="resa-note">Paiement sécurisé par AssoConnect · En réservant, tu acceptes la <a href="charte/">charte du participant</a>.</p>
     </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-  <script src="js/carte.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/carte.js?v=202612021151" defer></script>
+  <script src="js/main.js?v=202612021151" defer></script>
 </body>
 </html>

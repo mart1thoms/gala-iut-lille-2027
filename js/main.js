@@ -212,9 +212,15 @@ function initCarte() {
     iframe.title = "Billetterie du Gala de l'IUT 2027";
     iframe.height = '760';
     iframe.setAttribute('allow', 'payment');
+    iframe.classList.add('rogne');
+    let chargements = 0;
     iframe.addEventListener('load', () => {
+      chargements += 1;
       const p = corps.querySelector('.resa-chargement');
       if (p) p.remove();
+      // Étapes suivantes (coordonnées, paiement) : affichage complet
+      if (chargements > 1) iframe.classList.remove('rogne');
+      corps.scrollTop = 0;
     });
     corps.appendChild(iframe);
   }
@@ -245,3 +251,10 @@ function initCarte() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) fermer(); });
   if (location.hash === '#reserver') ouvrir();
 })();
+
+// ---------------------------------------------------------------------------
+// Offres limitées dans le temps (ex. paiement en 2 fois) : masquées après la date indiquée.
+document.querySelectorAll('[data-jusqua]').forEach((el) => {
+  const fin = Date.parse(el.dataset.jusqua);
+  if (!Number.isNaN(fin) && Date.now() > fin) el.classList.add('expire');
+});

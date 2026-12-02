@@ -327,19 +327,43 @@ h2 { font-family: var(--script); font-weight: 700; font-size: clamp(48px, 7vw, 7
 .resa-fond { position: absolute; inset: 0; background: rgba(3, 6, 20, 0.82); animation: resa-fade 0.25s ease; }
 .resa-panneau {
   position: relative; width: min(760px, 100%); max-height: calc(100dvh - 32px); display: flex; flex-direction: column;
-  background: var(--fond-2); border: 1px solid var(--bord-fort); border-radius: var(--rayon);
+  --resa-fond: #1b264b; background: var(--resa-fond); border: 1px solid var(--bord-fort); border-radius: var(--rayon);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(217, 178, 95, 0.12); overflow: hidden; animation: resa-in 0.3s ease;
 }
-.resa-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--bord); }
+.resa-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; background: linear-gradient(180deg, #121a3a, #16204a); border-bottom: 1px solid var(--bord-fort); }
+.resa-sous-titre { margin-top: 4px; font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--bleu-clair); }
 .resa-tete h2 { font-family: var(--serif-titre); font-size: clamp(16px, 3vw, 20px); letter-spacing: 3px; text-transform: uppercase; color: var(--or-clair); }
 .resa-fermer { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--bord-fort); background: transparent; color: var(--or-clair); font-size: 26px; line-height: 1; cursor: pointer; }
 .resa-fermer:hover { background: rgba(217, 178, 95, 0.12); }
-.resa-corps { flex: 1; overflow-y: auto; overscroll-behavior: contain; background: var(--fond-2); }
+.resa-corps { flex: 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; background: var(--resa-fond); padding: 6px 4px 0; scrollbar-width: thin; scrollbar-color: rgba(217, 178, 95, 0.55) transparent; }
+.resa-corps::-webkit-scrollbar { width: 8px; }
+.resa-corps::-webkit-scrollbar-thumb { background: rgba(217, 178, 95, 0.5); border-radius: 8px; }
+.resa-corps::-webkit-scrollbar-track { background: transparent; }
 /* Le formulaire AssoConnect est blanc : on l'inverse puis on le teinte en bleu nuit pour l'accorder au site */
 .resa-corps iframe { display: block; width: 100%; border: 0; filter: invert(0.94) hue-rotate(188deg) saturate(1.6) brightness(1.35) contrast(1.05); mix-blend-mode: screen; }
-.resa-chargement { padding: 48px 20px; text-align: center; color: var(--texte-doux); }
-.resa-note { padding: 12px 20px; border-top: 1px solid var(--bord); font-size: 12.5px; color: var(--texte-doux); text-align: center; }
+.resa-chargement { padding: 56px 20px; text-align: center; color: var(--texte-doux); font-family: var(--serif); font-style: italic; }
+/* 1re étape : on masque le titre et le bouton « Retour » d'AssoConnect (déjà dans l'en-tête de la fenêtre) */
+.resa-corps iframe.rogne { margin-top: -104px; }
+.resa-note { padding: 12px 20px; background: #16204a; border-top: 1px solid var(--bord); font-size: 12.5px; color: var(--texte-doux); text-align: center; }
 .resa-note a { color: var(--or-clair); }
 body.resa-ouverte { overflow: hidden; }
 @keyframes resa-fade { from { opacity: 0; } }
 @keyframes resa-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+
+/* Paiement en 2 fois sans frais (masqué automatiquement après la date limite) */
+.promo-2x {
+  display: flex; align-items: center; gap: 18px; max-width: 900px; margin: 0 auto 36px; padding: 18px 22px;
+  background: linear-gradient(120deg, rgba(217, 178, 95, 0.2), rgba(27, 42, 107, 0.6)); border: 1px solid var(--bord-fort);
+  border-radius: var(--rayon); box-shadow: 0 0 30px rgba(217, 178, 95, 0.12);
+}
+.promo-2x-ico { font-size: 34px; line-height: 1; }
+.promo-2x p { flex: 1; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.promo-2x strong { font-family: var(--serif-titre); font-size: clamp(18px, 2.6vw, 22px); letter-spacing: 1.5px; color: var(--or-clair); font-weight: 600; }
+.promo-2x span { color: var(--texte-doux); font-size: 14.5px; }
+.promo-2x .btn { flex-shrink: 0; }
+@media (max-width: 640px) { .promo-2x { flex-direction: column; text-align: center; } .promo-2x p { text-align: center; } .promo-2x .btn { width: 100%; } }
+.hero-promo { display: inline-block; margin-top: 4px; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--bord-fort); background: rgba(5, 10, 31, 0.55); color: var(--or-pale); font-size: 14px; letter-spacing: 0.3px; }
+.hero-promo strong { color: var(--or-clair); }
+.resa-promo { padding: 10px 20px; background: linear-gradient(90deg, rgba(217, 178, 95, 0.08), rgba(217, 178, 95, 0.2), rgba(217, 178, 95, 0.08)); border-bottom: 1px solid var(--bord); color: var(--or-pale); font-size: 13.5px; text-align: center; }
+.resa-promo strong { color: var(--or-clair); }
+[data-jusqua].expire { display: none !important; }
