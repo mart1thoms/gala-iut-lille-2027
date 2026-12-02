@@ -392,3 +392,7 @@ body.resa-ouverte { overflow: hidden; }
   .hero-promo { font-size: 12px; gap: 8px; }
   .badge-nouveau { font-size: 9.5px; padding: 3px 8px; }
 }
+
+/* Textes du formulaire en or : calque doré en mode « produit » (les clairs deviennent dorés, les sombres restent sombres).
+   pointer-events: none -> les clics passent au formulaire. */
+.resa-cadre::after { content: ''; position: absolute; inset: 0; background: #F5E2B0; mix-blend-mode: multiply; pointer-events: none; }
