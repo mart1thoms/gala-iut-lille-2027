@@ -2,7 +2,7 @@
 'use strict';
 
 // Début de la soirée, heure de Paris.
-const GALA_DEBUT = new Date('2027-02-12T20:00:00+01:00');
+const GALA_DEBUT = new Date('2027-02-12T19:30:00+01:00');
 const LIEU = { coords: [50.6416, 3.1049], nom: 'Salle des fêtes du Fort', detail: 'Métro 2 · arrêt Fort de Mons' };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
